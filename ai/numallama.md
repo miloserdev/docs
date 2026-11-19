@@ -1,5 +1,10 @@
 ---
 title: NUMALLAMA
+tags:
+  - numa
+  - llama.cpp
+  - arm
+  - aarch64
 ---
 
 **NUMALLAMA** is a lightweight C inference engine designed to run modern Large Language Models directly on CPUs — without GPUs, CUDA, or heavyweight runtime dependencies.

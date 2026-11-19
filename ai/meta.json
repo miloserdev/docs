@@ -1,0 +1,8 @@
+{
+  "title": "AI",
+  "description": "ai readme docs",
+  "$id": "ai",
+  "root": true,
+  "icon": "CpuAi",
+  "color": "#ffaffa"
+}
