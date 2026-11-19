@@ -1,0 +1,14 @@
+{
+  "title": "docs",
+  "description": "documentation from markdown files",
+  "icon": "",
+  "links": [
+    { "title": "@miloserdev", "href": "https://miloser.dev" }
+  ],
+  "pages": [
+    "---Menu---",
+    "readme",
+    "---",
+    "...",
+  ]
+}
