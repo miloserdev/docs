@@ -5,6 +5,9 @@
   "links": [
     { "title": "@miloserdev", "href": "https://miloser.dev" }
   ],
+  "scripts": [
+    { "raw": "<script data-goatcounter=\"https://miloserdev.goatcounter.com/count\" async src=\"//gc.zgo.at/count.js\"></script>" }
+  ],
   "pages": [
     "---Menu---",
     "...",
