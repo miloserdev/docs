@@ -1,0 +1,8 @@
+{
+  "title": "Hardware",
+  "description": "boards and SoCs: arm64, riscv, rk3588, mt6771, esp",
+  "$id": "hardware",
+  "root": true,
+  "icon": "CircuitBoard",
+  "color": "#a78bfa"
+}

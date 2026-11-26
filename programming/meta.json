@@ -1,0 +1,8 @@
+{
+  "title": "Programming",
+  "description": "systems programming: C, POSIX, debugging",
+  "$id": "programming",
+  "root": true,
+  "icon": "Code",
+  "color": "#8ecbff"
+}

@@ -1,8 +1,9 @@
 {
   "title": "AI",
-  "description": "ai readme docs",
+  "description": "CPU inference on ARM servers: the NUMALLAMA engine, its kernels, NUMA placement and benchmarks",
   "$id": "ai",
   "root": true,
   "icon": "CpuAi",
-  "color": "#ffaffa"
+  "color": "#ffaffa",
+  "pages": ["numallama", "..."]
 }

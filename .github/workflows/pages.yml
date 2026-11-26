@@ -59,6 +59,11 @@ jobs:
           CONTENT_DIR: ${{ github.workspace }}/content-repo/${{ env.CONTENT_PATH }}
         run: npm run validate
 
+      # AI-ready entry point: llms.txt is published from the site root, so an agent can
+      # be handed a single URL and discover every note from there.
+      - name: Publish llms.txt
+        run: cp "content-repo/${{ env.CONTENT_PATH }}/llms.txt" engine/public/llms.txt
+
       - name: Build static site
         working-directory: engine
         env:

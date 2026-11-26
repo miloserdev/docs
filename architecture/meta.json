@@ -1,0 +1,8 @@
+{
+  "title": "Architecture",
+  "description": "cpu pipelines, memory models, NUMA servers and virtualization: arm64 and riscv",
+  "$id": "architecture",
+  "root": true,
+  "icon": "Cpu",
+  "color": "#34d399"
+}

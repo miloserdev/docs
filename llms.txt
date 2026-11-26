@@ -1,0 +1,74 @@
+# docs — Linux kernel, embedded, networking and architecture notes
+
+> Practical, verified notes on Linux kernel internals, ESP32/ESP-IDF firmware, eBPF/XDP networking, ARM64/RISC-V architecture, and build tooling — written as cheatsheets with working code and source-checked facts.
+
+This site is a Markdown knowledge base rendered as static HTML; no JavaScript is needed to read a page. Every note is self-contained: when the mechanism is the right choice, the API in working code, the failure modes, and a `Related` block linking its neighbours. Kernel notes target current mainline Linux, embedded notes target ESP-IDF v5.x, architecture notes follow the official ARM and RISC-V specifications. For a task, fetch the one or two most relevant pages instead of crawling the whole site.
+
+The links below are HTML pages. The same text is also available as raw Markdown: replace `https://miloserdev.github.io/docs/` with `https://raw.githubusercontent.com/miloserdev/docs/master/` and keep the path — `https://raw.githubusercontent.com/miloserdev/docs/master/linux/kernel/procfs.md` is the source of `/linux/kernel/procfs`.
+
+## Linux
+
+- [Linux kernel modules](https://miloserdev.github.io/docs/linux/kernel/kernel_modules): module anatomy, kbuild, load/unload/inspect, module parameters, module types, execution contexts, kernel-thread loops, reading kernel state. Start here — it links every other kernel note.
+- [procfs](https://miloserdev.github.io/docs/linux/kernel/procfs): `/proc` entries from a module, `proc_ops`, read/write callbacks, `seq_file`, module refcounting.
+- [sysfs](https://miloserdev.github.io/docs/linux/kernel/sysfs): device attributes, `DEVICE_ATTR_RW`, attribute groups and `dev_groups`, `is_visible`, raw kobjects, ABI rules.
+- [Character devices](https://miloserdev.github.io/docs/linux/kernel/character_devices): cdev/class/device registration, `file_operations`, ioctl encoding and 32-bit compat, `poll`, `mmap`, misc devices.
+- [Netlink](https://miloserdev.github.io/docs/linux/kernel/netlink): generic netlink families, attribute policies, `doit`/`dumpit`, multicast groups, libmnl/libnl clients.
+- [Kernel synchronization](https://miloserdev.github.io/docs/linux/kernel/kernel_synchronization): spinlock variants, mutexes, atomics and `refcount_t`, RCU, memory barriers, lock-order design.
+- [Kernel ring buffers (kfifo)](https://miloserdev.github.io/docs/linux/kernel/kernel_ring_buffers): single-producer/single-consumer queues, sizing, spinlocked helpers, variable-length records, `kfifo_to_user()`, the IRQ → workqueue pattern.
+- [Kernel timers and deferred work](https://miloserdev.github.io/docs/linux/kernel/kernel_timers): jiffies wrap, `timer_list`, hrtimers, workqueues, tasklets and BH workqueues, threaded IRQs, which mechanism to pick.
+- [TTY subsystem](https://miloserdev.github.io/docs/linux/kernel/tty_subsystem): the tty stack, flip buffers, `tty_driver`/`tty_operations`, `tty_port`, UART drivers, line disciplines, consoles.
+- [Debugging the kernel](https://miloserdev.github.io/docs/linux/kernel/debugging_kernel): printk and dynamic debug, ftrace, perf and kprobes, KASAN/KCSAN/UBSAN/KMSAN/KMEMLEAK, lockdep, oops decoding.
+- [kfifo between execution contexts](https://miloserdev.github.io/docs/linux/kernel/examples/kfifo_threads): a runnable producer/consumer module — kthreads, typed FIFOs, spinlocks and waitqueues, an integrity test, and where the 1P/1C guarantee ends.
+- [Character device with ioctl](https://miloserdev.github.io/docs/linux/kernel/examples/ioctl_device): UAPI header, misc device, typed `_IOW`/`_IOR` commands, a userspace client, 32-bit compat.
+- [Netlink: module to C application](https://miloserdev.github.io/docs/linux/kernel/examples/netlink_app): generic netlink family, attribute policy, `doit`/`dumpit`, multicast notifications, a libmnl client that resolves the family id.
+- [Deadlock caught by lockdep](https://miloserdev.github.io/docs/linux/kernel/examples/lockdep_deadlock): a safe single-threaded ABBA cycle, reading the splat, and the three fixes.
+- [Diagnosing a kernel panic](https://miloserdev.github.io/docs/linux/kernel/examples/panic_diagnosis): a NULL dereference, an annotated oops, `faddr2line`/`decode_stacktrace`, and capturing the log with pstore/ramoops or kdump.
+- [ABI in Linux](https://miloserdev.github.io/docs/linux/kernel/abi): API vs ABI, the SysV calling convention, raw `syscall` from C, struct padding and `packed`, the 32-bit compat and x32 layers, ELF SONAME and symbol versions, module vermagic and symbol CRCs.
+- [Cross-compiling the Linux kernel](https://miloserdev.github.io/docs/linux/kernel/build/cross_platform_build): arm64 toolchain, `ARCH`/`CROSS_COMPILE`, config, build, install, building a single module.
+- [Device tree basics](https://miloserdev.github.io/docs/linux/embedded/device_tree): DTS/DTSI/DTB, addressing cells and `reg`, labels and phandles, overlays, binding rules, reading the tree from a driver, inspecting the live tree.
+- [Writing a platform driver](https://miloserdev.github.io/docs/linux/embedded/drivers): device/driver/bus, a complete `acme,ax1-timer` driver, matching order, probe error semantics, devres LIFO release, threaded IRQs, deferred probe, bind/unbind and `driver_override`.
+- [Buildroot custom boards](https://miloserdev.github.io/docs/linux/buildroot/buildroot_custom_board): the `BR2_EXTERNAL` tree layout, the three mandatory files, board defconfig, the build workflow, image layout with genimage, device tree, patches.
+- [XDP filter with a ring buffer control loop](https://miloserdev.github.io/docs/linux/networking/xdp_ringbuf_filter): an XDP program that filters packets in the kernel and streams events to userspace through a BPF ring buffer, with a shared header and per-source state in a map.
+- [eBPF datapath: XDP, maps and the road back to userspace](https://miloserdev.github.io/docs/linux/networking/ebpf_datapath): every mechanism that moves packets, state and events across the kernel boundary — hooks, the `bpf()` fd model, map types and synchronization, ring buffer vs perf buffer internals, `bpf_link` vs netlink attach, and a complete compiled blocklist loader. Start here for eBPF.
+- [Netfilter from userspace: conntrack and NFQUEUE](https://miloserdev.github.io/docs/linux/networking/netfilter_conntrack_queue): `libnetfilter_conntrack` and `libnetfilter_queue` over nfnetlink — connection dumps and events, packet hand-off with verdicts, queue-full and fail-open semantics, when to prefer XDP.
+
+## Hardware
+
+- [ESP-IDF: project, build, flash, OTA](https://miloserdev.github.io/docs/hardware/esp/esp_idf_project): chips and SDK versions, toolchain, project layout, `idf.py` build/flash/monitor, sdkconfig, partition tables and OTA, logging and heap.
+- [FreeRTOS on ESP](https://miloserdev.github.io/docs/hardware/esp/freertos): tasks and priorities, time, queues, the event-loop pattern, synchronization, timers, memory.
+- [ESP WiFi](https://miloserdev.github.io/docs/hardware/esp/wifi): station and AP modes, init sequence, events and reconnect, scanning, radio control.
+- [Bluetooth on ESP32](https://miloserdev.github.io/docs/hardware/esp/bluetooth): classic BT and BLE, controller architecture, init and memory, GAP, GATT, coexistence with WiFi.
+- [ESP-NOW](https://miloserdev.github.io/docs/hardware/esp/espnow): connectionless 2.4 GHz messaging, init and callbacks, peers, encryption, channel and WiFi coexistence.
+
+## Architecture
+
+- [ARM64 pipeline and cores](https://miloserdev.github.io/docs/architecture/arm/arm_pipeline): the A64 contract, out-of-order core shape, in-order vs OOO families, BTI and PAC, NEON/SVE/SME resources, PMU measurement.
+- [ARM memory model](https://miloserdev.github.io/docs/architecture/arm/arm_memory_model): weak ordering, barriers and acquire/release, cache coherency, translation tables, TLB and ASIDs, MTE.
+- [ARM servers](https://miloserdev.github.io/docs/architecture/arm/arm_servers): Neoverse N/E/V, the CMN-700 mesh, SRAT/SLIT NUMA, cache partitioning, SMMU and RAS.
+- [ARM virtualization](https://miloserdev.github.io/docs/architecture/arm/arm_virtualization): EL0–EL3, stage-2 translation, MMIO emulation, the virtual GIC, timers, SMMUv3 passthrough, VHE, nested virtualization and CCA.
+- [RISC-V pipeline](https://miloserdev.github.io/docs/architecture/riscv/riscv_pipeline): RV64I, RVA23 profiles, control flow without flags, Zicond, vector/SIMD resources, `riscv_hwprobe`.
+- [RISC-V memory model](https://miloserdev.github.io/docs/architecture/riscv/riscv_memory_model): RVWMO fences, Zaamo/Zalrsc atomics, cache-block operations, PMA/PMP, Svpbmt/Svade, Sv39 tables, `sfence.vma` and Svinval.
+- [RISC-V servers](https://miloserdev.github.io/docs/architecture/riscv/riscv_servers): RVA23 server profile, SBI, PLIC to AIA, the IOMMU and RIMT, NUMA and heterogeneous harts.
+- [RISC-V virtualization](https://miloserdev.github.io/docs/architecture/riscv/riscv_virtualization): the H extension, VS/G-stage translation, `htval`, hvip and AIA guest files, Sstc, the IOMMU, NACC and KVM.
+
+## Programming
+
+- [args_dispatcher](https://miloserdev.github.io/docs/programming/c/args_dispatcher): hierarchical command tables, keyword options, matching rules, chained tables and value validation for a C CLI and REPL.
+
+## AI
+
+- [NUMALLAMA](https://miloserdev.github.io/docs/ai/numallama): the engine as a whole — the two-socket problem, five hardware costs and the lever for each, source map, model load path, decode/prefill/speculation paths, benchmark snapshot, build and server commands, limits. Start here.
+- [ARM kernels](https://miloserdev.github.io/docs/ai/numallama/arm/kernels): 4-row weight packing and SDOT by lane, Q8 and Q4 kernels, the 4×8 prefill tile, why the engine stays on 128-bit NEON.
+- [Quantization](https://miloserdev.github.io/docs/ai/numallama/arm/quantization): Q8 groups of 64, asymmetric Q4 groups of 32 with fp16 scale and minimum, the importance matrix, SmoothQuant, the file format.
+- [NUMA memory](https://miloserdev.github.io/docs/ai/numallama/numa/memory): `mbind` before first touch, huge pages, row/head/expert splits, per-node buffers, KV cache layout.
+- [Threads and barriers](https://miloserdev.github.io/docs/ai/numallama/numa/threads): CPU selection from `/proc/stat`, soft pinning, flag-tree barriers, guided tickets, barrier-time prefetch, futex idle.
+- [Pipeline](https://miloserdev.github.io/docs/ai/numallama/engine/pipeline): one-token decode, 512-token prefill, 16-token verification, exact speculative sampling, sampling on the pool.
+- [Models](https://miloserdev.github.io/docs/ai/numallama/engine/models): the 256-byte v2 header and five architectures — Llama 3.x, Qwen2.5, Qwen3/MoE, Qwen3.5/3.8 hybrid, GLM-5.3-Flash.
+- [Converting a model](https://miloserdev.github.io/docs/ai/numallama/engine/convert): safetensors to Q8/Q4 — the exporter, tokenizer export, the importance matrix measured by the engine, SmoothQuant, the streaming GLM export, verification tests and the first run.
+- [Publishing to Hugging Face](https://miloserdev.github.io/docs/ai/numallama/engine/huggingface): what a repository contains, file naming, the model card metadata and body, `hf upload`, licenses and the release checklist.
+- [Benchmarks](https://miloserdev.github.io/docs/ai/numallama/engine/benchmarks): decode and prefill tables against llama.cpp, Q4 quality, synchronization and speculation measurements, the commit-by-commit optimization log.
+
+## Optional
+
+- [Markdown sources](https://github.com/miloserdev/docs): the repository behind the site. Every page above exists as Markdown at the same path on branch `master`, so `https://raw.githubusercontent.com/miloserdev/docs/master/linux/kernel/procfs.md` returns the source of `/linux/kernel/procfs`.
+- [@miloserdev](https://miloser.dev): the author's site.

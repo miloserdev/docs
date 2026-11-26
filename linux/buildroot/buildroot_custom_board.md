@@ -1,7 +1,8 @@
 ---
 aliases:
 - Buildroot custom boards
-- BR2_EXTERNAL guide tags:
+- BR2_EXTERNAL guide
+tags:
 - linux
 - buildroot
 - embedded
@@ -221,7 +222,7 @@ Out-of-tree DTS (lives in your external tree):
 BR2_LINUX_KERNEL_CUSTOM_DTS_PATH="$(BR2_EXTERNAL_MY_BOARDS_PATH)/board/vendor/myboard/my-board.dts"
 ```
 
-Both can be combined. The custom DTS may `#include` in-tree `.dtsi` files.
+Both can be combined. The custom DTS may `#include` in-tree `.dtsi` files. The kernel build itself (config, `Image`, modules, DTBs) is described in [[cross_platform_build]].
 
 ## 9. Patches
 
@@ -240,6 +241,8 @@ patches/busybox/0001-tweak.patch
 Versioned subdirectories (`patches/linux/6.12.10/`) are also supported. Package names: kernel is `linux`, U-Boot is `uboot`.
 
 ## 10. Adding your own package
+
+For a real package to compare against, the args_dispatcher repository ships a `Config.in` and a plain Makefile — see [[args_dispatcher]].
 
 `package/mytool/Config.in`
 
@@ -340,3 +343,10 @@ This destroys everything on the target device. For eMMC use the vendor tool or a
 - **`BR2_EXTERNAL` ignored**: it is cached in `output/.br2-external.mk`. Pass `BR2_EXTERNAL=...` again together with the defconfig target.
 - **Version string of the external tree looks like Buildroot's**: it comes from `git describe` of the directory, so keep the external tree in its own git repository (and tag it).
 - **Read the error above the tail**: the final `Error 2` is noise. Find the first `error:`. For debugging use `make V=1 2>&1 | tee build.log`; per-package build trees are in `output/build/<pkg>-<version>/`.
+
+## Related
+
+- [[cross_platform_build]] — the kernel build that feeds this image
+- [[device_tree]] — the board DTS that describes the hardware
+- [[kernel_modules]] — out-of-tree modules and vermagic
+- [[args_dispatcher]] — a real package with a `Config.in`

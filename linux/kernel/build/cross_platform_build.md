@@ -1,5 +1,7 @@
 ---
 aliases:
+- Kernel cross-compilation
+- arm64 kernel build
 tags:
   - linux
   - kernel
@@ -74,6 +76,9 @@ make -j$(nproc) bindeb-pkg LOCALVERSION=-custom
 Output lands in the parent directory: `linux-image-*.deb`, `linux-headers-*.deb`. Unlike `deb-pkg`, `bindeb-pkg` does not require git.
 
 ## 7. Building a single module (without rebuilding the kernel)
+
+kbuild and the module/vermagic rules are covered in [[kernel_modules]]; the cross-compile-specific part is that the prepared tree must match the target:
+
 ```bash
 make modules_prepare
 make M=drivers/gpu/drm/ast modules
@@ -85,4 +90,11 @@ The config and compiler version must match the running kernel, otherwise `insmod
 - **`asm/xxx.h not found`**: `ARCH=` was lost, or the `.config` contains a foreign symbol.
 - **Dirty tree**: `make mrproper` (wipes `.config`, back it up first).
 - **Read the error above the tail**: the final `Error 2` means nothing; the cause is the first line with `error:`. For debugging use `-j1 V=1 2>&1 | tee build.log`.
+
+## Related
+
+- [[kernel_modules]] — module anatomy, kbuild and vermagic
+- [[drivers]] — building and binding a platform driver module
+- [[device_tree]] — the board description the built kernel consumes
+- [[buildroot_custom_board]] — feeding this kernel into a board image
 

@@ -1,0 +1,8 @@
+{
+  "title": "Linux",
+  "description": "kernel internals, interfaces, build and networking",
+  "$id": "linux",
+  "root": true,
+  "icon": "Terminal",
+  "color": "#f2994a"
+}
