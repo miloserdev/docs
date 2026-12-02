@@ -60,7 +60,7 @@ static void on_page_flip(int fd, unsigned int sequence,
 static void dispatch_drm_events(int fd, int *pending)
 {
 	drmEventContext ev = {
-		.version = 2,
+		.version = DRM_EVENT_CONTEXT_VERSION,
 		.page_flip_handler = on_page_flip,
 	};
 	drmHandleEvent(fd, &ev);
@@ -81,7 +81,7 @@ struct pollfd pfd = { .fd = drm_fd, .events = POLLIN };
 int n = poll(&pfd, 1, timeout_ms);
 if (n > 0 && (pfd.revents & POLLIN))
 	drmHandleEvent(drm_fd, &(drmEventContext){
-		.version = 2,
+		.version = DRM_EVENT_CONTEXT_VERSION,
 		.page_flip_handler = on_page_flip,
 	});
 
@@ -164,7 +164,7 @@ static void present(int fd, uint32_t crtc, uint32_t connector)
 
 	struct pollfd pfd = { .fd = fd, .events = POLLIN };
 	if (poll(&pfd, 1, 16) > 0 && (pfd.revents & POLLIN)) {
-		drmEventContext ev = { .version = 2, .page_flip_handler = on_flip };
+		drmEventContext ev = { .version = DRM_EVENT_CONTEXT_VERSION, .page_flip_handler = on_flip };
 		drmHandleEvent(fd, &ev);
 	}
 

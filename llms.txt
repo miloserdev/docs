@@ -62,6 +62,16 @@ The links below are HTML pages. The same text is also available as raw Markdown:
 ## Programming
 
 - [args_dispatcher](https://miloserdev.github.io/docs/programming/c/args_dispatcher): hierarchical command tables, keyword options, matching rules, chained tables and value validation for a C CLI and REPL.
+- [POSIX processes and signals](https://miloserdev.github.io/docs/programming/posix/processes_signals): fork/exec and forkpty, child lifetime with `PR_SET_PDEATHSIG`, signal handling, `_exit` in children, close-on-exec and fork-safe stack guards.
+- [File descriptors and poll()](https://miloserdev.github.io/docs/programming/posix/fd_and_poll): the descriptor table, `O_CLOEXEC` and `pipe2`, non-blocking fds, one `poll()` loop for DRM, libinput and pty sources, and fd lifetime rules.
+- [SDL3 rendering](https://miloserdev.github.io/docs/programming/sdl3/rendering): window and renderer setup, glyph quads with `SDL_RenderGeometry`, texture updates, screenshots and recording, event-loop timing, and compositor limitations.
+- [SDL3 input](https://miloserdev.github.io/docs/programming/sdl3/input): layout-translated keycodes versus `SDL_EVENT_TEXT_INPUT`, modifier handling, mouse and clipboard, and the non-US layout failure modes.
+- [CEF offscreen rendering](https://miloserdev.github.io/docs/programming/cef/offscreen): the C API, `on_paint` frames into an RGBA bridge, injected input, asynchronous browser creation, navigation callbacks and headless switches.
+- [CEF threading and lifetime](https://miloserdev.github.io/docs/programming/cef/lifecycle): `cef_api_hash`, the UI thread and message loop, browser reference ownership, GPU instability, zygote fork rules, descriptor inheritance and texture-tag collisions.
+- [cJSON configuration](https://miloserdev.github.io/docs/programming/cjson/config): defaults in code, mtime-based hot reload, theme and keybinding tables, UI-state persistence, and re-applying changes without losing live state.
+- [Image decoding](https://miloserdev.github.io/docs/programming/images/decode): PNG and JPEG to RGBA, stable texture tags and caching, re-upload only on change, and corrupt-file handling.
+- [giflib](https://miloserdev.github.io/docs/programming/gif/giflib): `DGifSlurp`, frame composition with offsets and disposal, transparency, delays, `gif2aascii`, decode caps and missing pkg-config metadata.
+- [CMake for a C project](https://miloserdev.github.io/docs/programming/build/cmake): pkg-config discovery, a static core library plus executable, ctest, vendored headers, and optional dependencies that degrade into missing features.
 
 ## AI
 
