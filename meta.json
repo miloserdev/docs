@@ -2,6 +2,34 @@
   "title": "docs",
   "description": "documentation from markdown files",
   "url": "https://miloser.dev",
+  "robots": {
+    "rules": [
+      {
+        "userAgent": "*",
+        "allow": "/"
+      },
+      {
+        "userAgent": "OAI-SearchBot",
+        "allow": "/"
+      },
+      {
+        "userAgent": "GPTBot",
+        "allow": "/"
+      },
+      {
+        "userAgent": "ClaudeBot",
+        "allow": "/"
+      },
+      {
+        "userAgent": "PerplexityBot",
+        "allow": "/"
+      },
+      {
+        "userAgent": "Google-Extended",
+        "allow": "/"
+      }
+    ]
+  },
   "icon": "",
   "links": [
     {
