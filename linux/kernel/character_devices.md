@@ -281,5 +281,7 @@ For a single device this is less code and fewer failure paths than `alloc_chrdev
 - [[sysfs]] — device attributes for the same driver model
 - [[kernel_synchronization]] — locking around shared device state
 - [[tty_subsystem]] — a specialized char-device stack
+- [[vfs]] — the file and inode objects behind `file_operations`
+- [[block_io]] — the other device class, with bios and blk-mq
 - [[ioctl_device]] — a complete ioctl device with a userspace client
 - [[debugging_kernel]] — tracing driver callbacks

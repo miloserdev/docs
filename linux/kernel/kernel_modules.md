@@ -278,6 +278,8 @@ One warning for all of the above: these are internal APIs. Scheduler and mm fiel
 - [[character_devices]] — `/dev` nodes, ioctl, poll, mmap
 - [[netlink]] — structured messages between kernel and userspace
 - [[kernel_synchronization]] — spinlocks, mutexes, atomics, RCU
+- [[memory_management]] — allocation contexts and GFP flags inside a module
+- [[vfs]] — `file_operations` and pseudo-file modules
 - [[kernel_timers]] — timers, hrtimers, workqueues
 - [[kernel_ring_buffers]] — `kfifo` queues
 - [[tty_subsystem]] — TTY and UART drivers

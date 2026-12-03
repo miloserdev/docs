@@ -3,18 +3,29 @@
   "description": "documentation from markdown files",
   "icon": "",
   "links": [
-    { "title": "@miloserdev", "href": "https://miloser.dev" },
-    { "title": "llms.txt for AI", "href": "https://miloserdev.github.io/docs/llms.txt" }
+    {
+      "title": "@miloserdev",
+      "href": "https://miloser.dev"
+    },
+    {
+      "title": "llms.txt for AI",
+      "href": "https://miloserdev.github.io/docs/llms.txt"
+    }
   ],
   "scripts": [
-    { "raw": "<script data-goatcounter=\"https://miloserdev.goatcounter.com/count\" async src=\"//gc.zgo.at/count.js\"></script>" }
+    {
+      "raw": "<script data-goatcounter=\"https://miloserdev.goatcounter.com/count\" async src=\"//gc.zgo.at/count.js\"></script>"
+    }
   ],
   "pages": [
     "---Menu---",
     "linux",
+    "os",
     "programming",
     "hardware",
     "architecture",
-    "ai"
+    "ai",
+    "---mostly for LLMs---",
+    "books"
   ]
 }

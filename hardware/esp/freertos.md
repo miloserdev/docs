@@ -176,3 +176,7 @@ There is no MMU: `malloc` failure and heap corruption are the everyday failures.
 - [[wifi]] — event handlers built on this model
 - [[espnow]] — receive callbacks and the queue pattern
 - [[bluetooth]] — GATT and advertising callbacks in the host task
+- [[rtos_tasks]] — TCBs, task states and the context switch behind `xTaskCreate`
+- [[rtos_scheduling]] — preemptive priority scheduling and the tick in theory
+- [[rtos_synchronization]] — semaphores, mutexes and priority inheritance
+- [[rtos_ipc]] — bounded queues, ISR-safe put and event-loop patterns

@@ -201,6 +201,8 @@ If the algorithm needs more than one barrier, stop and use a lock or RCU. Lockle
 - [[kernel_modules]] — execution contexts and kernel threads
 - [[kernel_ring_buffers]] — the 1P/1C lock-free case
 - [[kernel_timers]] — callbacks that run in softirq context
+- [[interrupts]] — hardirq/threaded contexts and irqsave locking
+- [[memory_management]] — what may allocate under a lock and what may sleep
 - [[character_devices]] — locking around file operations
 - [[procfs]] — locking around iterators
 - [[lockdep_deadlock]] — reading a lockdep splat and fixing the order

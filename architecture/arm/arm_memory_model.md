@@ -138,6 +138,8 @@ Rules that matter:
 
 ## Related
 
+- [[memory_attributes]] — Normal/Device types, MAIR, cacheability and shareability
+- [[permissions_and_af]] — AP, UXN/PXN, PAN and the Access Flag
 - [[arm_pipeline]] — where load-to-use latency and speculation come from
 - [[arm_virtualization]] — stage-2 tables, SMMU and the EL2 side of translation
 - [[arm_servers]] — CHI mesh, NUMA and cache topology at scale

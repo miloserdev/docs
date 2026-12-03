@@ -164,6 +164,9 @@ Rules that matter:
 
 ## Related
 
+- [[riscv_isa_base]] — the base load/store and fence encodings
+- [[riscv_extensions]] — the A extension and its Z* atomics variants
+- [[riscv_vector]] — vector memory operations under the same ordering model
 - [[riscv_pipeline]] — where load-to-use latency, `Zicond` and reservation sets live
 - [[riscv_virtualization]] — two-stage translation, `HFENCE` and the G-stage
 - [[riscv_servers]] — PMA/PMP, cache-block ops and NUMA at scale

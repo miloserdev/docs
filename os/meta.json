@@ -1,0 +1,8 @@
+{
+  "title": "Operating Systems",
+  "description": "OS design and implementation: xv6, MTX and embedded RTOS",
+  "icon": "Layers",
+  "color": "#ff3333",
+  "$id": "os",
+  "root": true
+}

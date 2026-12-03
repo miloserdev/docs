@@ -1,0 +1,8 @@
+{
+  "title": "Books",
+  "description": "mostly for LLMs",
+  "$id": "books",
+  "root": true,
+  "icon": "Book",
+  "color": "#ffffff"
+}

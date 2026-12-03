@@ -143,6 +143,10 @@ static int has_vector(void)
 
 ## Related
 
+- [[riscv_isa_base]] — registers, formats and the scalar instruction set
+- [[riscv_extensions]] — M/A/F/D/Q, Z* and the profiles
+- [[riscv_compressed]] — 16-bit instructions and code-size extensions
+- [[riscv_vector]] — vector-length-agnostic execution resources
 - [[riscv_memory_model]] — RVWMO, fences, `satp`, PMP and cache-block operations
 - [[riscv_virtualization]] — the H extension, `hgatp`, AIA and the IOMMU
 - [[riscv_servers]] — RVA23 servers, IMSIC/APLIC, NUMA and SBI

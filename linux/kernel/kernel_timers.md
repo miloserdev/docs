@@ -214,6 +214,8 @@ A timer or hardirq callback should do the minimum and defer the rest. "Minimum" 
 
 - [[kernel_modules]] — module lifecycle and kernel threads
 - [[kernel_synchronization]] — locking from timer and work contexts
+- [[interrupts]] — threaded IRQ handlers and deferred work
+- [[processes_scheduling]] — the kernel threads that run workqueue/IRQ threads
 - [[kernel_ring_buffers]] — SPSC queues between IRQ and workqueue
 - [[tty_subsystem]] — RX flip buffers and threaded handling
 - [[debugging_kernel]] — tracing timer and workqueue latency
