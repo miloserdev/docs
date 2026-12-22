@@ -1,0 +1,8 @@
+{
+  "title": "Utils",
+  "description": "practical cheatsheets for command-line tools and self-hosted utilities",
+  "$id": "utils",
+  "root": true,
+  "icon": "Wrench",
+  "color": "#2dd4bf"
+}

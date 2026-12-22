@@ -118,6 +118,27 @@ The links below are HTML pages. The same text is also available as raw Markdown:
 - [giflib](https://miloser.dev/docs/programming/gif/giflib): `DGifSlurp`, frame composition with offsets and disposal, transparency, delays, `gif2aascii`, decode caps and missing pkg-config metadata.
 - [CMake for a C project](https://miloser.dev/docs/programming/build/cmake): pkg-config discovery, a static core library plus executable, ctest, vendored headers, and optional dependencies that degrade into missing features.
 
+## Utils
+
+- [Command-line utilities](https://miloser.dev/docs/utils): manpage-grounded cheatsheets for everyday CLI tools, with a notes table, shared conventions and links to each command page.
+- [find](https://miloser.dev/docs/utils/find): expression grammar and operator precedence, traversal and symlink options, tests for name/type/size/time/owner/permissions, `-print0`, `-exec` vs `-execdir`, `-prune`, `-delete` safety and custom `-printf` reports.
+- [grep](https://miloser.dev/docs/utils/grep): BRE/ERE/PCRE and fixed-string modes, matching and output options, recursive include/exclude filters, binary handling, exit codes 0/1/2 and pipeline pitfalls.
+- [sed](https://miloser.dev/docs/utils/sed): pattern and hold spaces, addresses and ranges, substitution flags and backreferences, deletion/insertion commands, in-place editing, multiline joins and portability notes.
+- [awk](https://miloser.dev/docs/utils/awk): records and fields, BEGIN/pattern/END rules, FS/OFS/RS, associative arrays, printf reports, grouping and `NR==FNR` joins.
+- [xargs](https://miloser.dev/docs/utils/xargs): whitespace vs NUL item separation, `-0`, `-r`, batching with `-n`/`-L`/`-I`, parallel `-P`, safe shell quoting and exit statuses 123/124/125/126/127.
+- [tar](https://miloser.dev/docs/utils/tar): create/list/extract/update operations, compression filters, `-C` placement, excludes, `--strip-components`, archive path prefixes, safe extraction and exit codes.
+- [rsync](https://miloser.dev/docs/utils/rsync): trailing-slash semantics, quick check and checksum decisions, delta transfer, archive mode `-rlptgoD`, `--delete` safety, filters, SSH transport and backup/snapshot options.
+- [curl](https://miloser.dev/docs/utils/curl): methods and request bodies, JSON and multipart uploads, headers, redirects and cookies, output/timing options, retries, TLS/proxy settings and secret-handling pitfalls.
+- [ssh](https://miloser.dev/docs/utils/ssh): remote commands and quoting, keys and host verification, `ssh_config` examples, local/remote/dynamic forwarding, jump hosts, multiplexing and agent-forwarding risks.
+- [systemctl](https://miloser.dev/docs/utils/systemctl): units and drop-ins, start/stop/restart/reload, enable vs start, masking, listing/filtering, timers and targets, `--user` manager and status diagnostics.
+- [journalctl](https://miloser.dev/docs/utils/journalctl): system/user journal sources, structured matches, boot/time/unit/priority filters, `-g` and output formats (short/json/cat), follow mode, disk usage and vacuuming.
+- [ip](https://miloser.dev/docs/utils/ip): links, addresses, routes, policy rules and multiple tables, neighbor/ARP/NDP cache, network namespaces, JSON output and runtime-vs-persistent configuration.
+- [ss](https://miloser.dev/docs/utils/ss): listeners and established sockets, queue columns, state and expression filters, TCP info/timers, process ownership, namespace inspection and safe socket killing.
+- [zellij](https://miloser.dev/docs/utils/zellij): client/server sessions, detach and attach, pane/tab/resize/move/scroll/search/session modes and default keybindings, CLI actions, layouts, config.kdl and pitfalls.
+- [xxd](https://miloser.dev/docs/utils/xxd): hex dump layout, option table, `-p`/`-b`/`-e`/`-i` output modes, seeking and offsets, reverting and patching with `-r`, C include arrays and tricks.
+- [hexedit](https://miloser.dev/docs/utils/hexedit): interactive hex/ASCII panes, modeline, navigation, editing and undo, ASCII/hex search and endianness, mark/copy/fill, safe file/device workflow.
+- [openclaw](https://miloser.dev/docs/utils/openclaw): self-hosted personal AI assistant Gateway — architecture, requirements and installation, onboarding and service setup, JSON5 config, channels, TUI/agent/message CLI usage, security audit and operations.
+
 ## AI
 
 - [NUMALLAMA](https://miloser.dev/docs/ai/numallama): the engine as a whole — the two-socket problem, five hardware costs and the lever for each, source map, model load path, decode/prefill/speculation paths, benchmark snapshot, build and server commands, limits. Start here.
