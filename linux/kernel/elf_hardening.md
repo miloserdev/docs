@@ -222,6 +222,7 @@ For a CI check, assert the expected segments/notes on the final binary and on th
 ## Related
 
 - [[elf_loader]] — `execve`, `PT_INTERP`, `PT_GNU_STACK`/`PT_GNU_PROPERTY`, auxv and binfmt handling
+- [[trusted_boot]] — firmware Secure Boot, kernel lockdown, keyrings, module signing and IMA/EVM trust chain
 - [[abi]] — ELF ABI, program headers, symbol versions and calling conventions
 - [[uapi]] — userspace-kernel ABI rules and the boundary between source and binary contracts
 - [[vdso]] — kernel-provided ELF image mapped into userspace at exec

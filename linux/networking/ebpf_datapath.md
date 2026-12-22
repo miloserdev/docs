@@ -711,6 +711,7 @@ XDP handles **ingress only**. Egress filtering, NAT, connection tracking and any
 - [[kernel_modules]] — the other way to run code in the kernel, and why BPF is different
 - [[kernel_ring_buffers]] — kfifo, the in-kernel ring buffer that predates BPF ringbuf
 - [[abi]] — syscall ABI, struct layout and what `union bpf_attr` compatibility means
+- [[bpf_uapi]] — BPF syscall/attr versioning, BTF/CO-RE and helper vs kfunc stability contracts
 - [[netfilter_conntrack_queue]] — the synchronous alternative: hand a packet to userspace and wait for a verdict
 
 ## Sources

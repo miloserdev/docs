@@ -166,6 +166,7 @@ A 64-bit kernel can run 32-bit binaries. When a syscall argument is a pointer to
 ## Related
 
 - [[abi]] — syscall ABI, calling conventions, struct layout and symbol versions
+- [[arch_psabi]] — process-level calling conventions for x86-64, AArch64 and RISC-V contrasted with the syscall boundary
 - [[uapi]] — UAPI headers, userspace ABI evolution rules and `headers_install`
 - [[elf_loader]] — `execve`, binfmt handlers, ELF mapping and auxiliary vector
 - [[vdso]] — userspace fast-path kernel code and vvar data

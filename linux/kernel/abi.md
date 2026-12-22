@@ -258,6 +258,7 @@ The kernel's userspace ABI rule: never change an existing interface; only add. T
 ## Related
 
 - [[kernel_modules]] — module build, vermagic in practice, `MODULE_LICENSE` and GPL-only symbols
+- [[arch_psabi]] — x86-64/AArch64/RISC-V process calling conventions, aggregates, variadics, TLS and unwind metadata
 - [[kabi]] — KAPI vs KABI, exported symbols, symbol namespaces, module versioning and vendor stablelists
 - [[uapi]] — userspace ABI headers, `headers_install`, sysfs/procfs/ioctl/netlink rules and adding syscalls
 - [[elf_loader]] — execve/ELF loading, `PT_INTERP`, auxv and binfmt handlers

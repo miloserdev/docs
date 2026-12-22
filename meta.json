@@ -2,6 +2,7 @@
   "title": "docs",
   "description": "documentation from markdown files",
   "url": "https://miloser.dev",
+  "source": "https://raw.githubusercontent.com/miloserdev/docs/master",
   "robots": {
     "rules": [
       {
@@ -38,7 +39,7 @@
     },
     {
       "title": "llms.txt for AI",
-      "href": "https://miloserdev.github.io/docs/llms.txt"
+      "href": "https://miloser.dev/docs/llms.txt"
     }
   ],
   "scripts": [

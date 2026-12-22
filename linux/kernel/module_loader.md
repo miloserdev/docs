@@ -219,6 +219,7 @@ Common errors:
 ## Related
 
 - [[kabi]] — vermagic, symbol CRCs, `Module.symvers`, namespaces and vendor kABI
+- [[trusted_boot]] — Secure Boot, lockdown, kernel keyrings, IMA/EVM and how module signatures fit the trust chain
 - [[kernel_modules]] — writing and building a module, module parameters, lifecycle
 - [[abi]] — ELF, symbol versioning and the calling convention behind `.ko` files
 - [[uapi]] — syscall and userspace ABI rules used by `init_module`/`finit_module`
