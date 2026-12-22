@@ -1,4 +1,4 @@
-# docs — Linux kernel, embedded, networking and architecture notes
+# miloserdev docs — Linux kernel, embedded, networking and architecture notes
 
 > Practical, verified notes on Linux kernel internals, ESP32/ESP-IDF firmware, eBPF/XDP networking, ARM64/RISC-V architecture, and build tooling — written as cheatsheets with working code and source-checked facts.
 

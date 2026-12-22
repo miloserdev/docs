@@ -1,6 +1,6 @@
 {
-  "title": "docs",
-  "description": "documentation from markdown files",
+  "title": "miloserdev docs",
+  "description": "Practical, verified notes on Linux kernel internals, embedded firmware, eBPF/XDP networking, ARM64/RISC-V architecture and build tooling.",
   "url": "https://miloser.dev",
   "source": "https://raw.githubusercontent.com/miloserdev/docs/master",
   "robots": {
