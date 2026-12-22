@@ -210,3 +210,4 @@ flowchart TD
 - [[kms]] — the DRM fd and its event context
 - [[pty_vt]] — pty masters as terminal panes in the set
 - [[rendering]] — the frame cadence the loop drives
+- [[io_uring]] — shared submission/completion rings as an alternative async model

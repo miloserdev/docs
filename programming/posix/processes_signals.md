@@ -220,3 +220,5 @@ The parent's read end reports end-of-file when every copy of the write end is cl
 - [[tty_subsystem]] — controlling terminals, sessions and line discipline
 - [[libinput]] — input events that a console backend forwards into a pty
 - [[character_devices]] — the kernel side of the descriptors the child inherits
+- [[signal_abi]] — kernel signal frame, `rt_sigaction` and `rt_sigreturn` details
+- [[clone_tls_rseq]] — thread creation, TLS setup and rseq for runtimes

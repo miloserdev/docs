@@ -172,3 +172,7 @@ A 64-bit kernel can run 32-bit binaries. When a syscall argument is a pointer to
 - [[processes_scheduling]] — `clone`/`clone3` create the tasks the scheduler manages
 - [[character_devices]] — `ioctl` as the alternative interface for device-specific operations
 - [[kernel_modules]] — where kernel-side syscall helpers and context rules apply
+- [[signal_abi]] — `rt_sigaction`, signal frames and `rt_sigreturn`
+- [[clone_tls_rseq]] — `clone`/`clone3`, TLS and restartable sequences
+- [[seccomp_ptrace_abi]] — syscall filtering, tracing and syscall-stop ABI
+- [[io_uring]] — shared-ring asynchronous syscall interface

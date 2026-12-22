@@ -234,6 +234,7 @@ int main(void)
 ## Related
 
 - [[vdso]] — the vDSO/vvar image mapped at exec time and its symbol-versioned ABI
+- [[elf_hardening]] — `PT_GNU_STACK`/`PT_GNU_RELRO`/`PT_GNU_PROPERTY` and GNU property notes
 - [[abi]] — calling convention, syscall ABI, ELF and symbol versions
 - [[uapi]] — userspace kernel interfaces and header/ABI evolution rules
 - [[syscalls]] — syscall entry/exit used by `execve`/`execveat`

@@ -296,6 +296,8 @@ The kernel build tree's `Module.symvers` is what `modpost` reads for external bu
 - [[uapi]] — userspace ABI headers, `headers_install` and stable interface rules
 - [[kernel_modules]] — building, loading and inspecting modules; vermagic in practice
 - [[module_loader]] — the `finit_module`/`delete_module` path, signature enforcement and `module_init()`
+- [[livepatch]] — replacing kernel functions at runtime without rebooting
+- [[abi_tools]] — inspecting and diffing symbols, DWARF/BTF types and symvers
 - [[syscalls]] — the userspace syscall boundary and `SYSCALL_DEFINE`
 - [[character_devices]] — ioctl commands and 32-bit compat as a UAPI problem
 - [[netlink]] — TLV-based UAPI that avoids struct-layout fragility

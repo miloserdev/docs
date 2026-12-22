@@ -155,3 +155,5 @@ To inspect vDSO symbols for a running process, read its ELF image with gdb/eu-re
 - [[kernel_timers]] — timekeeping, hrtimers and timer data behind clock reads
 - [[processes_scheduling]] — per-process address space and mappings created at exec
 - [[fd_and_poll]] — process file descriptors and memory-mapped objects
+- [[futex_abi]] — robust-futex unlock fast path and futex syscall ABI
+- [[signal_abi]] — `__kernel_rt_sigreturn` signal restorer on some architectures

@@ -207,3 +207,5 @@ If the algorithm needs more than one barrier, stop and use a lock or RCU. Lockle
 - [[procfs]] — locking around iterators
 - [[lockdep_deadlock]] — reading a lockdep splat and fixing the order
 - [[debugging_kernel]] — lockdep and KCSAN
+- [[futex_abi]] — userspace futex locking, PI futexes and robust futexes
+- [[livepatch]] — shadow variables, callbacks and synchronization during live patching

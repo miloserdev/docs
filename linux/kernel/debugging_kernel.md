@@ -211,3 +211,5 @@ Build with `CONFIG_DEBUG_INFO=y` (and keep the matching `vmlinux`/`.ko` files); 
 - [[lockdep_deadlock]] — reading a lock-order splat end to end
 - [[panic_diagnosis]] — oops decoding and crash capture with pstore/kdump
 - [[xdp_ringbuf_filter]] — BPF-side tracing and ring buffers
+- [[livepatch]] — ftrace-based live function replacement and shadow variables
+- [[abi_tools]] — pahole, abidiff, BTF and symbol-diff workflows for debug info
