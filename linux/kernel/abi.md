@@ -37,6 +37,8 @@ For Linux that contract has several independent layers:
 
 The kernel's position on its internal interfaces is stated bluntly in `stable-api-nonsense`: there is no stable in-kernel ABI, which is why modules must be rebuilt per kernel. The *userspace* ABI, in contrast, is close to sacred: existing binaries keep running.
 
+In kernel and distribution usage, **KAPI** means the in-kernel source API, **KABI** (or kABI) means the binary symbol/type contract a loadable module depends on, and **UAPI** means the kernel-to-userspace contract and its exported headers. Upstream has no stable KAPI or KABI; distributions add narrow kABI guarantees on top. See [[kabi]] for that mechanism and [[uapi]] for the userspace side.
+
 ## 2. The C calling convention
 
 On x86-64 Linux, arguments go in registers, in this order: `rdi, rsi, rdx, rcx, r8, r9`, floating point in `xmm0`–`xmm7`, further arguments on the stack. The return value comes back in `rax` (and `rdx` for 128-bit values). `rbx, rbp, r12–r15` are callee-saved; everything else is scratch.
@@ -156,7 +158,7 @@ syscall(-1) returned -1, errno 38 (Function not implemented)
 
 The wrapper converts the negative return into the libc convention (`-1` plus `errno`) — that translation is the entire job of the libc syscall stubs. Numbers are per architecture and frozen: `__NR_write` is 1 and `__NR_getpid` is 39 on x86-64 (`arch/x86/entry/syscalls/syscall_64.tbl`); the same numbers mean nothing on arm64, where the generic table (`include/uapi/asm-generic/unistd.h`) is used.
 
-Never issue raw syscalls in portable code: libc wrappers exist because of `SYSCALL_CANCEL` semantics, `pthread` cancellation, `time64` variants and glibc's own syscall filtering (seccomp policies are written against the libc call).
+Never issue raw syscalls in portable code: libc wrappers exist because of `SYSCALL_CANCEL` semantics, `pthread` cancellation, `time64` variants and ABI details. Seccomp filters operate on the actual system call at kernel entry, so a raw `syscall` instruction still crosses the same seccomp boundary; bypassing libc only skips libc's cancellation and error-translation behavior.
 
 ## 4. Data layout: padding is part of the ABI
 
@@ -227,7 +229,7 @@ vermagic:       6.12.0 SMP preempt mod_unload
 
 **Vermagic** encodes the kernel release plus config traits that change code generation or struct layout (`SMP`, `preempt`, `mod_unload`, `retpoline`, word size). A module with a different string is refused with `Invalid module format`, even if the version number matches.
 
-**Symbol CRCs** (optional, `CONFIG_MODVERSIONS`) go further: `modpost` computes a CRC of each exported symbol's type signature during the kernel build, records it in `Module.symvers`, and the module carries the CRCs of the symbols it imports. At load time a mismatch is rejected — this catches the case where a struct changed but vermagic did not. Neither mechanism is magic: without `MODVERSIONS`, an out-of-tree module built against stale headers can load and corrupt memory.
+**Symbol CRCs** (optional, `CONFIG_MODVERSIONS`) go further: a CRC of each exported symbol's type signature is derived during the kernel build (by `genksyms`, or by `gendwarfksyms` from DWARF on newer kernels), recorded in `Module.symvers`, and the module carries the CRCs of the symbols it imports. At load time a mismatch is rejected — this catches the case where a struct changed but vermagic did not. Neither mechanism is magic: without `MODVERSIONS`, an out-of-tree module built against stale headers can load and corrupt memory. [[kabi]] covers symbol namespaces, `Module.symvers`, `CONFIG_BASIC_MODVERSIONS`/`CONFIG_EXTENDED_MODVERSIONS` and vendor kABI policies in detail.
 
 This is the practical face of `stable-api-nonsense`: the internal kernel API is not stable, modules are rebuilt with the kernel, and `EXPORT_SYMBOL_GPL` symbols are available only to modules that declare a GPL-compatible license.
 
@@ -256,6 +258,10 @@ The kernel's userspace ABI rule: never change an existing interface; only add. T
 ## Related
 
 - [[kernel_modules]] — module build, vermagic in practice, `MODULE_LICENSE` and GPL-only symbols
+- [[kabi]] — KAPI vs KABI, exported symbols, symbol namespaces, module versioning and vendor stablelists
+- [[uapi]] — userspace ABI headers, `headers_install`, sysfs/procfs/ioctl/netlink rules and adding syscalls
+- [[elf_loader]] — execve/ELF loading, `PT_INTERP`, auxv and binfmt handlers
+- [[vdso]] — versioned userspace fast-path calls and vvar timekeeping data
 - [[character_devices]] — ioctl encoding (`_IOW`/`_IOR`), 32-bit compat ioctls
 - [[netlink]] — the TLV interface that sidesteps struct layout entirely
 - [[ebpf_datapath]] — `union bpf_attr` size checking and append-only evolution in action

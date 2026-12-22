@@ -252,3 +252,4 @@ This is the manual path: you own creation, removal, and the kobject reference. P
 - [[netlink]] — structured kernel/userspace messaging
 - [[kernel_synchronization]] — protecting state behind attributes
 - [[debugging_kernel]] — debugfs and dynamic debug
+- [[uapi]] — UAPI headers, sysfs ABI documentation and stable interface rules

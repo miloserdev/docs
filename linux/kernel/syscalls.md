@@ -166,6 +166,9 @@ A 64-bit kernel can run 32-bit binaries. When a syscall argument is a pointer to
 ## Related
 
 - [[abi]] — syscall ABI, calling conventions, struct layout and symbol versions
+- [[uapi]] — UAPI headers, userspace ABI evolution rules and `headers_install`
+- [[elf_loader]] — `execve`, binfmt handlers, ELF mapping and auxiliary vector
+- [[vdso]] — userspace fast-path kernel code and vvar data
 - [[processes_scheduling]] — `clone`/`clone3` create the tasks the scheduler manages
 - [[character_devices]] — `ioctl` as the alternative interface for device-specific operations
 - [[kernel_modules]] — where kernel-side syscall helpers and context rules apply

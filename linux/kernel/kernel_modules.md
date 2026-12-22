@@ -285,4 +285,6 @@ One warning for all of the above: these are internal APIs. Scheduler and mm fiel
 - [[tty_subsystem]] — TTY and UART drivers
 - [[debugging_kernel]] — ftrace, dynamic debug, KASAN, lockdep
 - [[abi]] — vermagic, symbol CRCs and why a module is tied to one kernel
+- [[kabi]] — exported symbols, namespaces, module versioning and vendor kABI stablelists
+- [[module_loader]] — kernel-side module loading, signature checks, params and unload rules
 - [[buildroot_custom_board]] — out-of-tree modules in a board image
